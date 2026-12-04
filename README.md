@@ -51,6 +51,58 @@
 - 表記ゆれのルールは `prh.yml` に追加できます (句読点は「，．」に統一).
 - `figures/` (TikZのソース) は `.textlintignore` でチェック対象外にしています.
 
+## 参考文献 (BibTeX)
+文献の情報を `references.bib` に一度書いておくと, 本文ではキーを指定するだけで引用できます.
+番号付け, 並べ替え, 文献一覧の整形はすべて自動です.
+
+### 1. `references.bib` に登録する
+Google Scholar や論文誌のページの「BibTeX」出力を貼り付けます. 内容は原典と照らし合わせて確認してください.
+
+```bibtex
+% 論文誌
+@article{ferriol2023fermi,
+  author  = {Ferriol-Galm{\'e}s, Miquel and Paillisse, Jordi and Su{\'a}rez-Varela, Jos{\'e} and Rusek, Krzysztof and Xiao, Shihan and Shi, Xiang and Cheng, Xiangle and Barlet-Ros, Pere and Cabellos-Aparicio, Albert},
+  title   = {{RouteNet-Fermi}: Network Modeling With Graph Neural Networks},
+  journal = {IEEE/ACM Transactions on Networking},
+  volume  = {31},
+  number  = {6},
+  pages   = {3080--3095},
+  year    = {2023},
+  doi     = {10.1109/TNET.2023.3269983},
+}
+
+% 国際会議
+@inproceedings{ferriol2022erlang,
+  author    = {Ferriol-Galm{\'e}s, Miquel and Rusek, Krzysztof and Su{\'a}rez-Varela, Jos{\'e} and Xiao, Shihan and Shi, Xiang and Cheng, Xiangle and Barlet-Ros, Pere and Cabellos-Aparicio, Albert},
+  title     = {{RouteNet-Erlang}: A Graph Neural Network for Network Performance Evaluation},
+  booktitle = {Proc. IEEE INFOCOM 2022},
+  pages     = {2018--2027},
+  year      = {2022},
+  doi       = {10.1109/INFOCOM48880.2022.9796944},
+}
+```
+
+- 1行目の `ferriol2023fermi` が引用に使うキーです. 「第一著者の姓 + 年 + キーワード」にすると重複しにくくなります.
+- 著者は `姓, 名` の形で書き, `and` でつなぎます. 団体名は `{{3GPP}}` のように二重の波括弧で囲みます.
+- 大文字を保ちたい固有名詞や略語は `{}` で囲みます.
+- ページ範囲は `--` でつなぎます.
+
+### 2. 本文で引用する
+```latex
+RouteNet-Fermi はネットワークをモデル化する GNN である\cite{ferriol2023fermi}．
+関連する手法がある\cite{ferriol2022erlang,ferriol2023fermi}．
+```
+
+### 3. ビルドする
+`latexmk main.tex` (または `make`) を実行します. `biber` の実行と再コンパイルは `latexmk` が行います.
+
+### 試してみる
+- 引用の順番を入れ替えてビルドすると, 本文と文献一覧の番号が引用順に振り直されます.
+- `\cite` を消すと, その文献は一覧からも消えます. `references.bib` に残しておいて問題ありません.
+- 表示の体裁は `bibliography.bbx` と `classes/INIAD_modern.cls` の `biblatex` のオプションで一括して変わります. `references.bib` や本文を直す必要はありません.
+
+番号の代わりに `??` やキーがそのまま出る場合は, キーの綴りと `.bib` の波括弧・カンマを確認してください.
+
 ## 書き換える箇所
 テンプレートから作成したら, 以下を自分の内容に書き換えてください. 各ファイルの `% ここを書き換える` が目印です.
 
