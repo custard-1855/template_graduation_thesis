@@ -90,7 +90,7 @@ Google Scholar や論文誌のページの「BibTeX」出力を貼り付けま�
 ### 2. 本文で引用する
 ```latex
 RouteNet-Fermi はネットワークをモデル化する GNN である\cite{ferriol2023fermi}．
-関連する手法がある\cite{ferriol2022erlang,ferriol2023fermi}．
+関連する手法がある\cite{ferriol2022erlang}．
 ```
 
 ### 3. ビルドする
